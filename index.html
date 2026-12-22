@@ -5,13 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RuleBook</title>
 <style>
-/* Kobo-friendly + a bit of color (like kobopets color mode) */
+:root {
+  --bg: #f4f1ea;
+  --text: #2c2c2c;
+  --heading: #3d5a5b;
+  --box: #faf8f4;
+  --border: #5a6a6b;
+  --btn: #e8e4db;
+  --btn-on: #4a7c7e;
+  --btn-on-border: #3d5a5b;
+  --muted: #555;
+  --line: #c8c4bb;
+  --warn-bg: #ebe7de;
+  --err-bg: #f0e6e4;
+  --ok-bg: #e4eeed;
+  --input-bg: #fff;
+  --link: #3d5a5b;
+}
+
+html.dark {
+  --bg: #1a1d1e;
+  --text: #e4e2dc;
+  --heading: #8fb9bb;
+  --box: #242829;
+  --border: #6a7a7b;
+  --btn: #2f3536;
+  --btn-on: #4a7c7e;
+  --btn-on-border: #8fb9bb;
+  --muted: #a0a0a0;
+  --line: #3a4041;
+  --warn-bg: #2a2f30;
+  --err-bg: #3a2a2a;
+  --ok-bg: #1e2e2a;
+  --input-bg: #1a1d1e;
+  --link: #8fb9bb;
+}
+
 body {
   margin: 0;
   padding: 12px;
-  background: #fff8e7;
-  color: #3e2723;
-  font: 20px/1.4 sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font: 20px/1.45 sans-serif;
   text-align: center;
 }
 
@@ -19,13 +54,13 @@ h1 {
   margin: 8px 0 12px;
   font-size: 32px;
   font-weight: bold;
-  color: #d84315;
+  color: var(--heading);
 }
 
 h2 {
   margin: 6px 0 10px;
   font-size: 26px;
-  color: #d84315;
+  color: var(--heading);
 }
 
 nav {
@@ -35,9 +70,9 @@ nav {
 nav a, button, .btn {
   display: inline-block;
   font: bold 18px sans-serif;
-  background: #ffe0b2;
-  color: #3e2723;
-  border: 3px solid #6d4c41;
+  background: var(--btn);
+  color: var(--text);
+  border: 3px solid var(--border);
   border-radius: 8px;
   padding: 10px 14px;
   margin: 4px;
@@ -47,15 +82,14 @@ nav a, button, .btn {
 }
 
 nav a.on, button.on, .btn.on {
-  background: #43a047;
+  background: var(--btn-on);
   color: #fff;
-  border-color: #2e7d32;
+  border-color: var(--btn-on-border);
 }
 
 button:active, .btn:active, nav a:active {
-  background: #2e7d32;
+  background: var(--btn-on);
   color: #fff;
-  border-color: #1b5e20;
 }
 
 main {
@@ -65,10 +99,10 @@ main {
 }
 
 .box {
-  border: 3px solid #6d4c41;
+  border: 3px solid var(--border);
   padding: 14px 16px;
   margin-bottom: 16px;
-  background: #fffef5;
+  background: var(--box);
 }
 
 label {
@@ -84,11 +118,11 @@ textarea,
 select {
   width: 100%;
   font: 18px sans-serif;
-  border: 3px solid #6d4c41;
+  border: 3px solid var(--border);
   padding: 8px;
   box-sizing: border-box;
-  background: #fff;
-  color: #3e2723;
+  background: var(--input-bg);
+  color: var(--text);
 }
 
 textarea {
@@ -98,20 +132,20 @@ textarea {
 
 .note {
   font-size: 16px;
-  color: #5d4037;
+  color: var(--muted);
 }
 
 .tag {
   display: inline-block;
-  border: 2px solid #6d4c41;
-  background: #ffe0b2;
+  border: 2px solid var(--border);
+  background: var(--btn);
   padding: 1px 8px;
   font-size: 14px;
   font-weight: bold;
 }
 
 .item {
-  border-bottom: 2px solid #bcaaa4;
+  border-bottom: 2px solid var(--line);
   padding: 12px 0;
 }
 
@@ -120,7 +154,7 @@ textarea {
 }
 
 .item a {
-  color: #bf360c;
+  color: var(--link);
   font-weight: bold;
   font-size: 20px;
 }
@@ -129,38 +163,38 @@ textarea {
   text-align: center;
   font-style: italic;
   padding: 20px;
-  color: #5d4037;
+  color: var(--muted);
 }
 
 .err {
-  border: 3px solid #6d4c41;
-  background: #ffccbc;
+  border: 3px solid var(--border);
+  background: var(--err-bg);
   padding: 10px;
   margin: 10px 0;
   font-weight: bold;
 }
 
 .ok {
-  border: 3px solid #2e7d32;
-  background: #c8e6c9;
+  border: 3px solid var(--btn-on);
+  background: var(--ok-bg);
   padding: 10px;
   margin: 10px 0;
 }
 
 .body-text {
   white-space: pre-wrap;
-  border: 3px solid #6d4c41;
+  border: 3px solid var(--border);
   padding: 12px;
   margin-top: 10px;
   font-size: 18px;
   line-height: 1.5;
   text-align: left;
-  background: #fff;
+  background: var(--input-bg);
 }
 
 hr {
   border: 0;
-  border-top: 3px solid #bcaaa4;
+  border-top: 3px solid var(--line);
   margin: 14px 0;
 }
 
@@ -169,13 +203,13 @@ footer {
   font-size: 15px;
   margin-top: 24px;
   padding-top: 12px;
-  border-top: 3px solid #bcaaa4;
-  color: #5d4037;
+  border-top: 3px solid var(--line);
+  color: var(--muted);
 }
 
 #warn {
-  border: 3px solid #6d4c41;
-  background: #fff3e0;
+  border: 3px solid var(--border);
+  background: var(--warn-bg);
   padding: 12px;
   margin-bottom: 14px;
   display: none;
@@ -186,13 +220,14 @@ footer {
 .pg.show { display: block; }
 
 pre {
-  border: 3px solid #6d4c41;
+  border: 3px solid var(--border);
   padding: 10px;
   overflow: auto;
   font-size: 13px;
   text-align: left;
   white-space: pre-wrap;
-  background: #fff3e0;
+  background: var(--warn-bg);
+  color: var(--text);
 }
 
 ol, ul {
@@ -201,9 +236,21 @@ ol, ul {
 }
 
 small { font-size: 15px; }
+
+#theme-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 20;
+  font-size: 16px;
+  padding: 8px 12px;
+  min-width: 0;
+}
 </style>
 </head>
 <body>
+
+<button type="button" id="theme-btn" title="Toggle dark mode">Dark</button>
 
 <h1>RuleBook</h1>
 
@@ -311,15 +358,23 @@ small { font-size: 15px; }
 
       <h2>1. Supabase</h2>
       <ol>
-        <li>Make a free project at supabase.com</li>
-        <li>SQL Editor → paste the schema below → Run</li>
-        <li>Settings → API → copy Project URL and anon key</li>
+        <li>Go to <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a> and sign in / make a free project</li>
+        <li>In the left sidebar click <strong>Project Settings</strong> (gear icon)</li>
+        <li>Click <strong>API</strong></li>
+        <li>Copy:
+          <ul>
+            <li><strong>Project URL</strong> — looks like <code>https://xxxxx.supabase.co</code></li>
+            <li><strong>publishable</strong> key — long string starting with <code>eyJ...</code></li>
+          </ul>
+        </li>
+        <li>SQL Editor → New query → paste the schema below → Run</li>
       </ol>
 
       <h2>2. Keys in this file</h2>
-      <p class="note">Near the bottom, change these two lines:</p>
+      <p class="note">Near the bottom of this HTML file, change these two lines:</p>
       <pre>var SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
-var SUPABASE_ANON_KEY = 'your-anon-key';</pre>
+var SUPABASE_KEY = 'sb_publishable_...';</pre>
+      <p class="note">Use the <strong>publishable</strong> key only. Never put the service_role key in a website.</p>
 
       <h2>3. Schema (run once)</h2>
       <pre>create table if not exists public.contracts (
@@ -367,19 +422,49 @@ create index if not exists contracts_created_at_idx
 <script>
 /* ============================================================
    CONFIG – change these two lines
+   Project URL + publishable key (Settings → API Keys)
+   Publishable key looks like: sb_publishable_...
+   (Legacy projects may still show "anon" key starting with eyJ – either works)
    ============================================================ */
-var SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
-var SUPABASE_ANON_KEY = 'YOUR_ANON_KEY_HERE';
+var SUPABASE_URL = 'https://hwtvhjqscfxfqsgrvprr.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_4MXlQK8rsNSd0HvMPVuwcA_3S92q4NG';
 /* ============================================================ */
 
 (function () {
+  /* dark mode */
+  var THEME_KEY = 'rulebook_theme';
+  var themeBtn = document.getElementById('theme-btn');
+  function applyTheme(mode) {
+    if (mode === 'dark') {
+      document.documentElement.classList.add('dark');
+      themeBtn.textContent = 'Light';
+    } else {
+      document.documentElement.classList.remove('dark');
+      themeBtn.textContent = 'Dark';
+    }
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') {
+    applyTheme(saved);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  } else {
+    applyTheme('light');
+  }
+  themeBtn.onclick = function () {
+    var isDark = document.documentElement.classList.contains('dark');
+    applyTheme(isDark ? 'light' : 'dark');
+  };
+
   var configured = SUPABASE_URL.indexOf('YOUR_PROJECT') === -1 &&
-                   SUPABASE_ANON_KEY.indexOf('YOUR_ANON') === -1;
+                   SUPABASE_KEY.indexOf('YOUR_KEY') === -1;
 
   var sb = null;
   if (configured && window.supabase) {
     try {
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     } catch (e) {}
   }
 
