@@ -4,281 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RuleBook</title>
+<!-- Fallback colours for old WebKit without CSS variables -->
+<style>
+body { background:#f4f1ea; color:#2c2c2c; }
+h1, h2 { color:#3d5a5b; }
+nav a, button, .btn, .tag { background:#e8e4db; color:#2c2c2c; border:3px solid #5a6a6b; }
+nav a.on, button.on, .btn.on, button:active, .btn:active, nav a:active { background:#4a7c7e; color:#fff; border-color:#3d5a5b; }
+.box, .body-text, input[type=text], input[type=email], input[type=password], textarea, select { background:#fff; color:#2c2c2c; border:3px solid #5a6a6b; }
+.item { border-bottom:2px solid #c8c4bb; }
+.item a { color:#3d5a5b; }
+.note, .empty, footer { color:#555; }
+.err, .ok, #warn, pre { border:3px solid #5a6a6b; background:#ebe7de; }
+hr, footer { border-top:3px solid #c8c4bb; }
+</style>
 <style>
 :root {
-  --bg: #f4f1ea;
-  --text: #2c2c2c;
-  --heading: #3d5a5b;
-  --box: #faf8f4;
-  --border: #5a6a6b;
-  --btn: #e8e4db;
-  --btn-on: #4a7c7e;
-  --btn-on-border: #3d5a5b;
-  --muted: #555;
-  --line: #c8c4bb;
-  --warn-bg: #ebe7de;
-  --err-bg: #f0e6e4;
-  --ok-bg: #e4eeed;
-  --input-bg: #fff;
-  --link: #3d5a5b;
+  --bg: #f4f1ea; --text: #2c2c2c; --heading: #3d5a5b; --box: #faf8f4;
+  --border: #5a6a6b; --btn: #e8e4db; --btn-on: #4a7c7e; --btn-on-border: #3d5a5b;
+  --muted: #555; --line: #c8c4bb; --warn-bg: #ebe7de; --err-bg: #f0e6e4;
+  --ok-bg: #e4eeed; --input-bg: #fff; --link: #3d5a5b;
 }
-
 html.dark {
-  --bg: #1a1d1e;
-  --text: #e4e2dc;
-  --heading: #8fb9bb;
-  --box: #242829;
-  --border: #6a7a7b;
-  --btn: #2f3536;
-  --btn-on: #4a7c7e;
-  --btn-on-border: #8fb9bb;
-  --muted: #a0a0a0;
-  --line: #3a4041;
-  --warn-bg: #2a2f30;
-  --err-bg: #3a2a2a;
-  --ok-bg: #1e2e2a;
-  --input-bg: #1a1d1e;
-  --link: #8fb9bb;
+  --bg: #1a1d1e; --text: #e4e2dc; --heading: #8fb9bb; --box: #242829;
+  --border: #6a7a7b; --btn: #2f3536; --btn-on: #4a7c7e; --btn-on-border: #8fb9bb;
+  --muted: #c4c4c4; --line: #3a4041; --warn-bg: #2a2f30; --err-bg: #3a2a2a;
+  --ok-bg: #1e2e2a; --input-bg: #1a1d1e; --link: #8fb9bb;
 }
-
-body {
-  margin: 0;
-  padding: 12px;
-  background: var(--bg);
-  color: var(--text);
-  font: 20px/1.45 sans-serif;
-  text-align: center;
-}
-
-h1 {
-  margin: 8px 0 12px;
-  font-size: 32px;
-  font-weight: bold;
-  color: var(--heading);
-}
-
-h2 {
-  margin: 6px 0 10px;
-  font-size: 26px;
-  color: var(--heading);
-}
-
-nav {
-  margin-bottom: 16px;
-}
-
+body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font: 20px/1.45 sans-serif; text-align: center; }
+h1 { margin: 8px 0 12px; font-size: 32px; font-weight: bold; color: var(--heading); }
+h2 { margin: 6px 0 10px; font-size: 26px; color: var(--heading); }
+nav { margin-bottom: 16px; }
 nav a, button, .btn {
-  display: inline-block;
-  font: bold 18px sans-serif;
-  background: var(--btn);
-  color: var(--text);
-  border: 3px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin: 4px;
-  text-decoration: none;
-  cursor: pointer;
-  min-width: 70px;
+  display: inline-block; font: bold 18px sans-serif; background: var(--btn); color: var(--text);
+  border: 3px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 4px;
+  text-decoration: none; cursor: pointer; min-width: 70px;
 }
-
-nav a.on, button.on, .btn.on {
-  background: var(--btn-on);
-  color: #fff;
-  border-color: var(--btn-on-border);
+nav a.on, button.on, .btn.on { background: var(--btn-on); color: #fff; border-color: var(--btn-on-border); }
+button:active, .btn:active, nav a:active { background: var(--btn-on); color: #fff; }
+main { display: block; max-width: 640px; margin: 0 auto; text-align: left; }
+.box { color: var(--text); border: 3px solid var(--border); padding: 14px 16px; margin-bottom: 16px; background: var(--box); }
+label { display: block; font-weight: bold; margin: 12px 0 4px; }
+input[type=text], input[type=email], input[type=password], textarea {
+  width: 100%; font: 18px sans-serif; border: 3px solid var(--border); padding: 8px;
+  box-sizing: border-box; background: var(--input-bg); color: var(--text);
 }
-
-button:active, .btn:active, nav a:active {
-  background: var(--btn-on);
-  color: #fff;
-}
-
-main {
-  max-width: 640px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.box {
-  border: 3px solid var(--border);
-  padding: 14px 16px;
-  margin-bottom: 16px;
-  background: var(--box);
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 12px 0 4px;
-}
-
-input[type=text],
-input[type=email],
-input[type=password],
-textarea {
-  width: 100%;
-  font: 18px sans-serif;
-  border: 3px solid var(--border);
-  padding: 8px;
-  box-sizing: border-box;
-  background: var(--input-bg);
-  color: var(--text);
-}
-
-
-
-textarea {
-  min-height: 160px;
-  resize: vertical;
-}
-
-.note {
-  font-size: 16px;
-  color: var(--muted);
-}
-
-.tag {
-  display: inline-block;
-  border: 2px solid var(--border);
-  background: var(--btn);
-  padding: 1px 8px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.item {
-  border-bottom: 2px solid var(--line);
-  padding: 12px 0;
-}
-
-.item:last-child {
-  border-bottom: none;
-}
-
-.item a {
-  color: var(--link);
-  font-weight: bold;
-  font-size: 20px;
-}
-
-.empty {
-  text-align: center;
-  font-style: italic;
-  padding: 20px;
-  color: var(--muted);
-}
-
-.err {
-  border: 3px solid var(--border);
-  background: var(--err-bg);
-  padding: 10px;
-  margin: 10px 0;
-  font-weight: bold;
-}
-
-.ok {
-  border: 3px solid var(--btn-on);
-  background: var(--ok-bg);
-  padding: 10px;
-  margin: 10px 0;
-}
-
+textarea { min-height: 160px; resize: vertical; }
+.note { font-size: 16px; color: var(--muted); }
+.tag { color: var(--text); display: inline-block; border: 2px solid var(--border); background: var(--btn); padding: 1px 8px; font-size: 14px; font-weight: bold; }
+.item { border-bottom: 2px solid var(--line); padding: 12px 0; }
+.item:last-child { border-bottom: none; }
+.item a { color: var(--link); font-weight: bold; font-size: 20px; }
+.empty { text-align: center; font-style: italic; padding: 20px; color: var(--muted); }
+.err { border: 3px solid var(--border); background: var(--err-bg); padding: 10px; margin: 10px 0; font-weight: bold; }
+.ok { border: 3px solid var(--btn-on); background: var(--ok-bg); padding: 10px; margin: 10px 0; }
 .body-text {
-  white-space: pre-wrap;
-  border: 3px solid var(--border);
-  padding: 12px;
-  margin-top: 10px;
-  font-size: 18px;
-  line-height: 1.5;
-  text-align: left;
-  background: var(--input-bg);
+  color: var(--text); white-space: pre-wrap; border: 3px solid var(--border); padding: 12px; margin-top: 10px;
+  font-size: 18px; line-height: 1.5; text-align: left; background: var(--input-bg);
 }
-
-hr {
-  border: 0;
-  border-top: 3px solid var(--line);
-  margin: 14px 0;
-}
-
-footer {
-  text-align: center;
-  font-size: 15px;
-  margin-top: 24px;
-  padding-top: 12px;
-  border-top: 3px solid var(--line);
-  color: var(--muted);
-}
-
-#warn {
-  border: 3px solid var(--border);
-  background: var(--warn-bg);
-  padding: 12px;
-  margin-bottom: 14px;
-  display: none;
-  text-align: left;
-}
-
+hr { border: 0; border-top: 3px solid var(--line); margin: 14px 0; }
+footer { text-align: center; font-size: 15px; margin-top: 24px; padding-top: 12px; border-top: 3px solid var(--line); color: var(--muted); }
+#warn { border: 3px solid var(--border); background: var(--warn-bg); padding: 12px; margin-bottom: 14px; display: none; text-align: left; }
 .pg { display: none; }
 .pg.show { display: block; }
-
 pre {
-  border: 3px solid var(--border);
-  padding: 10px;
-  overflow: auto;
-  font-size: 13px;
-  text-align: left;
-  white-space: pre-wrap;
-  background: var(--warn-bg);
-  color: var(--text);
+  border: 3px solid var(--border); padding: 10px; overflow: auto; font-size: 13px; text-align: left;
+  white-space: pre-wrap; background: var(--warn-bg); color: var(--text);
 }
-
-ol, ul {
-  text-align: left;
-  margin: 8px 0 8px 24px;
+ol, ul { text-align: left; margin: 8px 0 8px 24px; }
+select, select#type {
+  display: block; width: 100%; max-width: 100%; min-height: 48px; margin: 6px 0 10px; padding: 10px 12px;
+  font-size: 18px; font-family: sans-serif; line-height: 1.3; color: var(--text); background: var(--input-bg);
+  border: 3px solid var(--border); border-radius: 8px; box-sizing: border-box;
+  -webkit-appearance: menulist; appearance: menulist;
 }
-
-
-/* native select – works on Kobo, big touch target */
-select,
-select#type {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-height: 48px;
-  margin: 6px 0 10px;
-  padding: 10px 12px;
-  font-size: 18px;
-  font-family: sans-serif;
-  line-height: 1.3;
-  color: var(--text);
-  background: var(--input-bg);
-  border: 3px solid var(--border);
-  border-radius: 8px;
-  box-sizing: border-box;
-  -webkit-appearance: menulist;
-  appearance: menulist;
-}
-select:focus {
-  outline: 3px solid var(--heading);
-  outline-offset: 2px;
-}
-
+select:focus { outline: 3px solid var(--heading); outline-offset: 2px; }
 small { font-size: 15px; }
-
-#theme-btn {
-  position: fixed;
-  top: 10px;
-  right: 10px;
-  z-index: 20;
-  font-size: 16px;
-  padding: 8px 12px;
-  min-width: 0;
-}
+#theme-btn { position: absolute; top: 10px; right: 10px; z-index: 20; font-size: 16px; padding: 8px 12px; min-width: 0; }
 </style>
 </head>
 <body>
 
 <button type="button" id="theme-btn" title="Toggle dark mode">Dark</button>
-
 <h1>RuleBook</h1>
 
 <nav>
@@ -300,10 +106,7 @@ small { font-size: 15px; }
       <h2>Welcome</h2>
       <p>Post rules, terms, and contracts for websites. Anyone can read them.</p>
       <p>Built to work on normal browsers and e-readers (Kobo etc).</p>
-      <p>
-        <a class="btn" href="#browse">See posts</a>
-        <a class="btn" href="#publish">Write one</a>
-      </p>
+      <p><a class="btn" href="#browse">See posts</a> <a class="btn" href="#publish">Write one</a></p>
     </div>
     <div class="box">
       <h2>Latest</h2>
@@ -323,13 +126,10 @@ small { font-size: 15px; }
     <div class="box">
       <h2>Publish</h2>
       <div id="pub-msg"></div>
-
       <label for="title">Title</label>
       <input type="text" id="title" maxlength="120" placeholder="My site rules">
-
       <label for="site">Site name (optional)</label>
       <input type="text" id="site" maxlength="80" placeholder="example.com">
-
       <label for="type">Type of document</label>
       <select id="type">
         <option value="rules">Site Rules</option>
@@ -338,10 +138,8 @@ small { font-size: 15px; }
         <option value="contract">Contract</option>
         <option value="other">Other</option>
       </select>
-
       <label for="body">Text</label>
       <textarea id="body" placeholder="Write the full rules or contract here..."></textarea>
-
       <button type="button" id="do-pub">Publish</button>
       <p class="note" id="pub-hint">Demo mode saves only on this device.</p>
     </div>
@@ -359,18 +157,14 @@ small { font-size: 15px; }
       <h2>Login / Sign up</h2>
       <p class="note">Needs Supabase. See Setup if this does nothing.</p>
       <div id="auth-msg"></div>
-
       <div id="auth-box">
         <label for="email">Email</label>
         <input type="email" id="email" placeholder="you@example.com">
-
         <label for="pass">Password</label>
         <input type="password" id="pass" placeholder="at least 6 characters">
-
         <button type="button" id="do-login">Log in</button>
         <button type="button" id="do-signup">Sign up</button>
       </div>
-
       <div id="logged-box" style="display:none;">
         <p>Logged in as <strong id="who"></strong></p>
         <button type="button" id="do-logout">Log out</button>
@@ -391,7 +185,7 @@ small { font-size: 15px; }
         <li>Copy:
           <ul>
             <li><strong>Project URL</strong> — looks like <code>https://xxxxx.supabase.co</code></li>
-            <li><strong>publishable</strong> key — long string starting with <code>eyJ...</code></li>
+            <li><strong>publishable</strong> key — starts with <code>sb_publishable_</code></li>
           </ul>
         </li>
         <li>SQL Editor → New query → paste the schema below → Run</li>
@@ -441,21 +235,14 @@ create index if not exists contracts_created_at_idx
   </div>
 </main>
 
-<footer>
-  RuleBook · one file · demo mode works offline
-</footer>
+<footer>RuleBook · one file · demo mode works offline</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/es6-promise@4.2.8/dist/es6-promise.auto.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ============================================================
-   CONFIG – change these two lines
-   Project URL + publishable key (Settings → API Keys)
-   Publishable key looks like: sb_publishable_...
-   (Legacy projects may still show "anon" key starting with eyJ – either works)
-   ============================================================ */
+/* CONFIG – change these two lines */
 var SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
-/* ============================================================ */
 
 (function () {
   /* dark mode */
@@ -484,38 +271,50 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
     var isDark = document.documentElement.classList.contains('dark');
     applyTheme(isDark ? 'light' : 'dark');
   };
+  if (!(window.CSS && window.CSS.supports && window.CSS.supports('color', 'var(--a)'))) {
+    themeBtn.style.display = 'none';
+  }
 
   var configured = SUPABASE_URL.indexOf('YOUR_PROJECT') === -1 &&
                    SUPABASE_KEY.indexOf('YOUR_KEY') === -1;
 
   var sb = null;
   if (configured && window.supabase) {
-    try {
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    } catch (e) {}
+    try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) {}
   }
-
-  if (!configured) {
-    var w = document.getElementById('warn');
-    if (w) w.style.display = 'block';
-  }
+  if (!configured) document.getElementById('warn').style.display = 'block';
 
   var user = null;
   var DEMO = 'rulebook_v3';
 
+  /* plain XHR reading for browsers that cannot run supabase-js */
+  function restGet(query) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      x.open('GET', SUPABASE_URL + '/rest/v1/contracts?' + query);
+      x.setRequestHeader('apikey', SUPABASE_KEY);
+      x.onload = function () {
+        if (x.status < 200 || x.status >= 300) {
+          reject(new Error('Load failed: ' + x.status));
+          return;
+        }
+        try { resolve(JSON.parse(x.responseText)); } catch (e) { reject(e); }
+      };
+      x.onerror = function () { reject(new Error('Network error')); };
+      x.send();
+    });
+  }
+
   function demoList() {
     try { return JSON.parse(localStorage.getItem(DEMO) || '[]'); }
     catch (e) { return []; }
-  }
-  function demoSave(arr) {
-    localStorage.setItem(DEMO, JSON.stringify(arr));
   }
   function demoAdd(obj) {
     var arr = demoList();
     obj.id = 'local-' + Date.now();
     obj.created_at = new Date().toISOString();
     arr.unshift(obj);
-    demoSave(arr);
+    localStorage.setItem(DEMO, JSON.stringify(arr));
     return obj;
   }
 
@@ -526,23 +325,26 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
-
   function typeName(t) {
     var m = { rules: 'Rules', terms: 'Terms', privacy: 'Privacy', contract: 'Contract', other: 'Other' };
     return m[t] || t;
   }
-
   function niceDate(iso) {
     if (!iso) return '';
     try {
       return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
     } catch (e) { return iso; }
   }
+  function meta(c) {
+    return '<span class="tag">' + esc(typeName(c.type)) + '</span>' +
+      (c.site_name ? ' · ' + esc(c.site_name) : '') +
+      ' · ' + niceDate(c.created_at) +
+      (c.author_email ? ' · ' + esc(c.author_email) : '');
+  }
 
   function go(name, id) {
     var pages = document.querySelectorAll('.pg');
     for (var i = 0; i < pages.length; i++) pages[i].className = 'pg';
-
     var links = document.querySelectorAll('nav a');
     for (var j = 0; j < links.length; j++) links[j].className = '';
 
@@ -552,7 +354,6 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
       name = 'home';
     }
     el.className = 'pg show';
-
     var nav = document.getElementById('n-' + name);
     if (nav) nav.className = 'on';
 
@@ -562,20 +363,13 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
   }
 
   function route() {
-    var h = (location.hash || '#home').slice(1);
-    var parts = h.split('/');
+    var parts = (location.hash || '#home').slice(1).split('/');
     var page = parts[0] || 'home';
     var id = parts[1] ? decodeURIComponent(parts[1]) : null;
-
-    if (page === 'view' && id) {
-      go('view', id);
-    } else if (page === 'browse' || page === 'publish' || page === 'login' || page === 'setup' || page === 'home') {
-      go(page);
-    } else {
-      go('home');
-    }
+    if (page === 'view' && id) go('view', id);
+    else if (page === 'browse' || page === 'publish' || page === 'login' || page === 'setup') go(page);
+    else go('home');
   }
-
   window.onhashchange = route;
 
   function fillList(targetId, limit) {
@@ -593,6 +387,8 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
           if (r.error) throw r.error;
           return r.data || [];
         });
+    } else if (configured) {
+      p = restGet('select=id,title,site_name,type,author_email,created_at&order=created_at.desc&limit=' + limit);
     } else {
       p = Promise.resolve(demoList().slice(0, limit));
     }
@@ -607,15 +403,10 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
         var c = items[i];
         html += '<div class="item">' +
           '<a href="#view/' + encodeURIComponent(c.id) + '">' + esc(c.title) + '</a>' +
-          '<div class="note">' +
-            '<span class="tag">' + esc(typeName(c.type)) + '</span>' +
-            (c.site_name ? ' · ' + esc(c.site_name) : '') +
-            ' · ' + niceDate(c.created_at) +
-            (c.author_email ? ' · ' + esc(c.author_email) : '') +
-          '</div></div>';
+          '<div class="note">' + meta(c) + '</div></div>';
       }
       box.innerHTML = html;
-    }).catch(function (e) {
+    })['catch'](function (e) {
       box.innerHTML = '<div class="err">' + esc(e.message || e) + '</div>';
     });
   }
@@ -623,14 +414,18 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
   function showOne(id) {
     var box = document.getElementById('view-area');
     box.innerHTML = '<p class="empty">Loading...</p>';
+    var local = String(id).indexOf('local-') === 0;
 
     var p;
-    if (sb && String(id).indexOf('local-') !== 0) {
+    if (sb && !local) {
       p = sb.from('contracts').select('*').eq('id', id).single()
         .then(function (r) {
           if (r.error) throw r.error;
           return r.data;
         });
+    } else if (configured && !local) {
+      p = restGet('select=*&id=eq.' + encodeURIComponent(id))
+        .then(function (rows) { return rows[0]; });
     } else {
       var found = null;
       var arr = demoList();
@@ -645,16 +440,10 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
         box.innerHTML = '<div class="err">Not found.</div>';
         return;
       }
-      box.innerHTML =
-        '<h2>' + esc(c.title) + '</h2>' +
-        '<p class="note">' +
-          '<span class="tag">' + esc(typeName(c.type)) + '</span>' +
-          (c.site_name ? ' · ' + esc(c.site_name) : '') +
-          ' · ' + niceDate(c.created_at) +
-          (c.author_email ? ' · ' + esc(c.author_email) : '') +
-        '</p>' +
+      box.innerHTML = '<h2>' + esc(c.title) + '</h2>' +
+        '<p class="note">' + meta(c) + '</p>' +
         '<div class="body-text">' + esc(c.body) + '</div>';
-    }).catch(function (e) {
+    })['catch'](function (e) {
       box.innerHTML = '<div class="err">' + esc(e.message || e) + '</div>';
     });
   }
@@ -670,30 +459,28 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
       msg.innerHTML = '<div class="err">Title and text are required.</div>';
       return;
     }
-
+    if (configured && !sb) {
+      msg.innerHTML = '<div class="err">This browser can read posts but cannot publish. Please use a phone or computer.</div>';
+      return;
+    }
     msg.innerHTML = '<p class="note">Saving...</p>';
 
     var done;
     if (sb && user) {
       done = sb.from('contracts').insert({
-        title: title,
-        site_name: site || null,
-        type: type,
-        body: body,
-        author_id: user.id,
-        author_email: user.email
+        title: title, site_name: site || null, type: type, body: body,
+        author_id: user.id, author_email: user.email
       }).select().single().then(function (r) {
         if (r.error) throw r.error;
         return r.data;
       });
     } else {
-      done = Promise.resolve(demoAdd({
-        title: title,
-        site_name: site || null,
-        type: type,
-        body: body,
-        author_email: user ? user.email : 'local'
-      }));
+      done = new Promise(function (resolve) {
+        resolve(demoAdd({
+          title: title, site_name: site || null, type: type, body: body,
+          author_email: user ? user.email : 'local'
+        }));
+      });
     }
 
     done.then(function (c) {
@@ -701,7 +488,7 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
       document.getElementById('title').value = '';
       document.getElementById('site').value = '';
       document.getElementById('body').value = '';
-    }).catch(function (e) {
+    })['catch'](function (e) {
       msg.innerHTML = '<div class="err">' + esc(e.message || e) + '</div>';
     });
   }
@@ -715,16 +502,15 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
       logged.style.display = 'block';
       document.getElementById('who').textContent = user.email || '';
       document.getElementById('n-login').textContent = 'Account';
-      if (hint) hint.textContent = 'Logged in – will save to Supabase.';
+      hint.textContent = 'Logged in – will save to Supabase.';
     } else {
       box.style.display = 'block';
       logged.style.display = 'none';
       document.getElementById('n-login').textContent = 'Login';
-      if (hint) {
-        hint.textContent = configured
-          ? 'Log in to save to the shared database, or it stays local.'
-          : 'Demo mode – saves only on this device.';
-      }
+      hint.textContent = configured
+        ? 'Log in to save to the shared database, or it stays local.'
+        : 'Demo mode – saves only on this device.';
+      if (configured && !sb) hint.textContent = 'Publishing is not available in this browser.';
     }
   }
 
@@ -737,7 +523,7 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
     return sb.auth.getUser().then(function (r) {
       user = (r.data && r.data.user) || null;
       updateAuth();
-    }).catch(function () {
+    })['catch'](function () {
       user = null;
       updateAuth();
     });
@@ -748,7 +534,7 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
   document.getElementById('do-login').onclick = function () {
     var msg = document.getElementById('auth-msg');
     if (!sb) {
-      msg.innerHTML = '<div class="err">Supabase not configured.</div>';
+      msg.innerHTML = '<div class="err">Login is not available (not set up, or this browser is too old).</div>';
       return;
     }
     var email = document.getElementById('email').value.trim();
@@ -767,7 +553,7 @@ var SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE';
   document.getElementById('do-signup').onclick = function () {
     var msg = document.getElementById('auth-msg');
     if (!sb) {
-      msg.innerHTML = '<div class="err">Supabase not configured.</div>';
+      msg.innerHTML = '<div class="err">Sign up is not available (not set up, or this browser is too old).</div>';
       return;
     }
     var email = document.getElementById('email').value.trim();
